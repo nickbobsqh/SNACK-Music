@@ -1,0 +1,82 @@
+/* Liquid Glass Components 2.1.0 by jcm-developer, MIT. https://github.com/jcm-developer/liquid-glass-components */
+/* ── Base ── */
+
+.glass-surface {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--glass-radius-lg);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur-fallback)) saturate(var(--glass-saturation));
+  backdrop-filter: blur(var(--glass-blur-fallback)) saturate(var(--glass-saturation));
+  box-shadow: var(--glass-shadow-rim), var(--glass-shadow);
+  outline: 1px solid transparent;   /* becomes visible in forced-colors mode */
+  outline-offset: -1px;
+  color: var(--glass-text-primary);
+  text-shadow: var(--glass-text-shadow);
+  font-family: var(--glass-font-sans);
+  font-weight: var(--glass-font-weight-body);
+}
+
+/* Pointer-reactive specular sheen. liquid-glass.js feeds --glass-mx / --glass-my. */
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(160px circle at var(--glass-mx, 30%) var(--glass-my, 0%), rgb(255 255 255 / 0.2), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--glass-duration-normal);
+}
+.glass-sheen:hover::after { opacity: 1; }
+
+/* ── Accessibility ── */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface {
+    background: var(--glass-solid-bg);
+    color: var(--glass-solid-text);
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    outline-color: var(--glass-solid-border);
+    text-shadow: none;
+  }
+  .glass-sheen::after { display: none; }
+}
+
+@media (prefers-contrast: more) {
+  .glass-surface {
+    background: var(--glass-solid-bg);
+    color: var(--glass-solid-text);
+    outline: 2px solid currentColor;
+    box-shadow: none;
+    text-shadow: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .glass-surface {
+    background: Canvas;
+    color: CanvasText;
+    outline: 1px solid CanvasText;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none;
+  }
+  .glass-sheen::after { display: none; }
+}
+
+@font-face{font-family:"Nickelodeon Sans";src:url("assets/fonts/nickelodeon_sans_by_lyricofficial_ddznty51.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--snack-plum:#341539;--snack-orange:#FF6700;--font-sans:"Nickelodeon Sans",system-ui,sans-serif;color-scheme:dark;font-synthesis:none}
+*,*::placeholder{font-family:var(--font-sans)!important;font-weight:700!important;color:white!important;opacity:1}
+button{position:relative;transition:scale .6s var(--glass-easing-spring),background-color .18s,translate .3s}
+button:hover:not(.logo){background-image:radial-gradient(110px at var(--light-x,50%) var(--light-y,0%),#ffffff26,transparent)}
+button:active{scale:1.045}
+:focus-visible{outline:2px solid var(--snack-orange)!important;outline-offset:-2px}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.36);background:#34153980;box-shadow:var(--glass-shadow-rim),0 0 6px #ff6700}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(prefers-reduced-motion:reduce),(forced-colors:active){
+ *,*::before,*::after,dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
+ .glass-surface,body .glass-surface,#toast,body dialog.glass{background:var(--snack-plum)!important}
+ button:active,button:hover{scale:1!important;translate:none!important}.glass-sheen:after{display:none}
+}
+@media(forced-colors:active){.glass-surface,button{outline:1px solid CanvasText}}
